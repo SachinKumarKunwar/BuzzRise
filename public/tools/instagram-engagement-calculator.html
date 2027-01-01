@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Instagram Engagement Rate Calculator India 2027 | BuzzRise</title>
+  <meta name="description" content="Free Instagram engagement rate calculator. Enter your followers, likes, and comments to calculate your engagement rate instantly. Compare with Indian benchmarks. No login needed.">
+  <meta name="keywords" content="instagram engagement rate calculator, instagram engagement calculator, engagement rate check, instagram analytics free, instagram engagement rate india, check engagement rate free">
+  <link rel="canonical" href="https://buzzrise.in/tools/instagram-engagement-calculator.html">
+  <meta property="og:title" content="Free Instagram Engagement Rate Calculator — BuzzRise">
+  <meta property="og:description" content="Calculate your Instagram engagement rate instantly. Compare with Indian benchmarks.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Instagram Engagement Rate Calculator","url":"https://buzzrise.in/tools/instagram-engagement-calculator.html","applicationCategory":"UtilityApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Free tool to calculate Instagram engagement rate"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a good engagement rate on Instagram in India?","acceptedAnswer":{"@type":"Answer","text":"In India, 1-3% is average, 3-6% is good, and above 6% is excellent. Micro-influencers (1K-10K followers) typically have higher engagement rates (4-8%) than large accounts."}},{"@type":"Question","name":"How is Instagram engagement rate calculated?","acceptedAnswer":{"@type":"Answer","text":"Engagement Rate = ((Likes + Comments) / Followers) × 100. Some formulas also include saves and shares. BuzzRise's free calculator uses the standard formula."}},{"@type":"Question","name":"Does buying followers affect engagement rate?","acceptedAnswer":{"@type":"Answer","text":"Buying followers without increasing engagement will lower your rate. The best strategy is to combine bought followers with engaging content. BuzzRise also offers likes and comments to maintain healthy engagement rates."}}]}</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Plus Jakarta Sans',sans-serif;background:#f8f9ff;color:#1a1a2e;line-height:1.7}
+    .nav{background:#fff;border-bottom:1px solid #e8eaed;padding:.75rem 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+    .logo{font-size:1.4rem;font-weight:800;background:linear-gradient(45deg,#f09433,#dc2743,#bc1888);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none}
+    .container{max-width:800px;margin:0 auto;padding:2rem}
+    .breadcrumb{font-size:.8rem;color:#9ca3af;margin-bottom:1rem}.breadcrumb a{color:#7c3aed}
+    h1{font-size:clamp(1.5rem,3.5vw,2.2rem);font-weight:800;margin-bottom:.5rem;text-align:center}
+    .subtitle{text-align:center;color:#6b7280;margin-bottom:2.5rem}
+    h2{font-size:1.3rem;font-weight:800;margin:2.5rem 0 .75rem}
+    p{margin-bottom:1rem;color:#374151;font-size:.95rem}
+    ul{margin:1rem 0 1.5rem 1.5rem;color:#374151}
+    li{margin-bottom:.5rem;font-size:.95rem}
+
+    .calc-card{background:#fff;border-radius:20px;padding:2.5rem;box-shadow:0 8px 30px rgba(0,0,0,.06);border:1px solid #e8eaed;margin-bottom:2rem}
+    .calc-card label{display:block;font-size:.8rem;font-weight:700;color:#6b7280;margin-bottom:.35rem;text-transform:uppercase;letter-spacing:.5px}
+    .calc-card input{width:100%;padding:.8rem 1rem;background:#f8f9ff;border:1.5px solid #e8eaed;border-radius:12px;font-size:1rem;font-family:inherit;outline:none;margin-bottom:1.25rem;color:#1a1a2e;font-variant-numeric:tabular-nums}
+    .calc-card input:focus{border-color:#7c3aed;box-shadow:0 0 0 3px rgba(124,58,237,.1)}
+    .calc-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+    .calc-btn{width:100%;padding:.85rem;background:linear-gradient(45deg,#f09433,#dc2743,#bc1888);color:#fff;border:none;border-radius:9999px;font-size:1rem;font-weight:700;cursor:pointer;font-family:inherit;transition:all .3s;margin-top:.5rem}
+    .calc-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(220,39,67,.3)}
+
+    .result-box{display:none;text-align:center;margin-top:1.5rem;padding:2rem;border-radius:16px;border:2px solid #e8eaed}
+    .result-box.show{display:block}
+    .rate-display{font-size:4rem;font-weight:900;margin:.5rem 0}
+    .rate-label{font-size:.85rem;color:#6b7280;text-transform:uppercase;letter-spacing:1px;font-weight:700}
+    .rate-verdict{font-size:1.1rem;font-weight:700;margin-top:.5rem;padding:.5rem 1rem;border-radius:9999px;display:inline-block}
+    .rate-poor{color:#ef4444;background:rgba(239,68,68,.08)}
+    .rate-avg{color:#f59e0b;background:rgba(245,158,11,.08)}
+    .rate-good{color:#22c55e;background:rgba(34,197,94,.08)}
+    .rate-great{color:#7c3aed;background:rgba(124,58,237,.08)}
+
+    .benchmark{background:#fff;border:1px solid #e8eaed;border-radius:16px;padding:1.5rem;margin:2rem 0}
+    .benchmark h3{font-size:1rem;font-weight:700;margin-bottom:1rem}
+    .bench-row{display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid #f0f0f0;font-size:.9rem}
+    .bench-row:last-child{border-bottom:none}
+    .bench-row .label{color:#6b7280}
+    .bench-row .value{font-weight:700}
+
+    .tips-box{background:linear-gradient(135deg,rgba(240,148,51,.06),rgba(188,24,136,.06));border:1px solid rgba(220,39,67,.15);border-radius:12px;padding:1.5rem;margin:1.5rem 0;display:none}
+    .tips-box.show{display:block}
+    .tips-box h3{margin-top:0;color:#dc2743;font-size:1rem}
+
+    .cta-inline{background:linear-gradient(45deg,#f09433,#dc2743,#bc1888);border-radius:12px;padding:2rem;text-align:center;margin:2rem 0;color:#fff}
+    .cta-inline h3{color:#fff;margin-top:0;font-size:1.1rem}
+    .cta-inline p{color:rgba(255,255,255,.85);font-size:.9rem}
+    .btn{display:inline-flex;padding:.7rem 1.5rem;border-radius:9999px;font-weight:700;font-size:.85rem;text-decoration:none;background:#fff;color:#dc2743}
+    .related{background:#fff;border:1px solid #e8eaed;border-radius:12px;padding:1.5rem;margin:2rem 0}
+    .related h3{margin-top:0;font-size:1rem}
+    .related a{display:block;color:#7c3aed;font-weight:600;font-size:.9rem;margin-bottom:.5rem;text-decoration:none}
+    .footer-simple{text-align:center;padding:2rem;border-top:1px solid #e8eaed;color:#9ca3af;font-size:.8rem;margin-top:3rem}
+    .footer-simple a{color:#7c3aed}
+    @media(max-width:600px){.calc-row{grid-template-columns:1fr}}
+  </style>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NNN9GF7G"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date())</script></head>
+<body>
+  <nav class="nav"><a href="/" class="logo">🚀 BuzzRise</a></nav>
+
+  <div class="container">
+    <p class="breadcrumb"><a href="/">Home</a> → <a href="/tools/instagram-engagement-calculator.html">Tools</a> → Engagement Calculator</p>
+
+    <h1>📊 Free Instagram Engagement Rate Calculator</h1>
+    <p class="subtitle">Calculate your engagement rate instantly. Compare with Indian benchmarks. No login required.</p>
+
+    <div class="calc-card">
+      <label>Total Followers</label>
+      <input type="number" id="followers" placeholder="e.g. 10000" min="1">
+
+      <div class="calc-row">
+        <div>
+          <label>Avg. Likes per Post</label>
+          <input type="number" id="likes" placeholder="e.g. 500" min="0">
+        </div>
+        <div>
+          <label>Avg. Comments per Post</label>
+          <input type="number" id="comments" placeholder="e.g. 25" min="0">
+        </div>
+      </div>
+
+      <div class="calc-row">
+        <div>
+          <label>Avg. Saves per Post (optional)</label>
+          <input type="number" id="saves" placeholder="e.g. 50" min="0" value="0">
+        </div>
+        <div>
+          <label>Avg. Shares per Post (optional)</label>
+          <input type="number" id="shares" placeholder="e.g. 20" min="0" value="0">
+        </div>
+      </div>
+
+      <button class="calc-btn" onclick="calculate()">📊 Calculate Engagement Rate</button>
+
+      <div class="result-box" id="resultBox">
+        <p class="rate-label">Your Engagement Rate</p>
+        <p class="rate-display" id="rateDisplay">0%</p>
+        <p id="verdict" class="rate-verdict">—</p>
+        <p style="color:#9ca3af;font-size:.8rem;margin-top:.75rem" id="formula"></p>
+      </div>
+    </div>
+
+    <div class="tips-box" id="tipsBox">
+      <h3 id="tipsTitle">💡 Tips to Improve</h3>
+      <ul id="tipsList"></ul>
+    </div>
+
+    <div class="benchmark">
+      <h3>📈 Instagram Engagement Rate Benchmarks — India 2027</h3>
+      <div class="bench-row"><span class="label">Below 1%</span><span class="value" style="color:#ef4444">Poor — needs improvement</span></div>
+      <div class="bench-row"><span class="label">1% - 3%</span><span class="value" style="color:#f59e0b">Average for Indian accounts</span></div>
+      <div class="bench-row"><span class="label">3% - 6%</span><span class="value" style="color:#22c55e">Good — above average</span></div>
+      <div class="bench-row"><span class="label">Above 6%</span><span class="value" style="color:#7c3aed">Excellent — top performer</span></div>
+      <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid #f0f0f0">
+        <div class="bench-row"><span class="label">Nano (1K-5K followers)</span><span class="value">5-8% avg</span></div>
+        <div class="bench-row"><span class="label">Micro (5K-50K)</span><span class="value">3-5% avg</span></div>
+        <div class="bench-row"><span class="label">Mid (50K-500K)</span><span class="value">1.5-3% avg</span></div>
+        <div class="bench-row"><span class="label">Macro (500K-1M)</span><span class="value">1-2% avg</span></div>
+        <div class="bench-row"><span class="label">Celebrity (1M+)</span><span class="value">0.5-1.5% avg</span></div>
+      </div>
+    </div>
+
+    <h2>How is Engagement Rate Calculated?</h2>
+    <p>The standard formula is:</p>
+    <p style="background:#fff;padding:1rem;border-radius:8px;border:1px solid #e8eaed;font-weight:700;text-align:center;font-size:1.05rem">Engagement Rate = ((Likes + Comments + Saves + Shares) ÷ Followers) × 100</p>
+    <p>This gives you a percentage that tells you how actively your audience interacts with your content. A higher engagement rate means Instagram's algorithm will show your content to more people.</p>
+
+    <h2>Why Does Engagement Rate Matter?</h2>
+    <ul>
+      <li><strong>Algorithm ranking</strong> — Higher engagement = more reach on Explore and Reels</li>
+      <li><strong>Brand deals</strong> — Brands in India pay based on engagement rate, not just follower count</li>
+      <li><strong>Content strategy</strong> — Tracks which posts resonate with your audience</li>
+      <li><strong>Account health</strong> — Low engagement with high followers signals fake followers</li>
+    </ul>
+
+    <h2>How to Improve Your Engagement Rate</h2>
+    <ul>
+      <li>Post <strong>Reels with trending Indian audio</strong> — Reels get 2-3x more engagement than static posts</li>
+      <li>Ask questions in captions — <strong>"Which one do you prefer?"</strong> drives comments</li>
+      <li>Use carousel posts — they get <strong>3x more saves</strong> than single images</li>
+      <li>Reply to every comment within the first hour — this triggers the algorithm</li>
+      <li>Post when your audience is active — typically <strong>8-10 PM IST</strong> for Indian audiences</li>
+      <li>Boost your numbers strategically — combine bought engagement with great content</li>
+    </ul>
+
+    <div class="cta-inline">
+      <h3>Low Engagement? Boost It Instantly ⚡</h3>
+      <p>Get likes from ₹50/1K and followers from ₹100/1K. Instant delivery via UPI.</p>
+      <a href="/" class="btn">🚀 Boost Now at BuzzRise.in</a>
+    </div>
+
+    <div class="related">
+      <h3>📖 Related</h3>
+      <a href="/blog/how-to-increase-instagram-followers-india.html">→ 15 Ways to Increase Instagram Followers in India (2027)</a>
+      <a href="/blog/instagram-followers-price-india.html">→ Instagram Followers Price in India — Complete List</a>
+      <a href="/buy-instagram-likes-india.html">→ Buy Instagram Likes India — Starting ₹50/1K</a>
+    </div>
+  </div>
+
+  <div class="footer-simple"><p>&copy; 2027 BuzzRise | <a href="/">Home</a> | <a href="/buy-instagram-followers-india.html">Followers</a> | <a href="/smm-panel-india.html">SMM Panel</a></p></div>
+
+  <script>
+  function calculate(){
+    const f=parseInt(document.getElementById('followers').value)||0;
+    const l=parseInt(document.getElementById('likes').value)||0;
+    const c=parseInt(document.getElementById('comments').value)||0;
+    const s=parseInt(document.getElementById('saves').value)||0;
+    const sh=parseInt(document.getElementById('shares').value)||0;
+    if(!f||f<1){alert('Please enter your follower count');return}
+    const total=l+c+s+sh;
+    const rate=((total/f)*100);
+    const display=rate.toFixed(2)+'%';
+    document.getElementById('rateDisplay').textContent=display;
+    document.getElementById('formula').textContent=`(${l} + ${c} + ${s} + ${sh}) ÷ ${f.toLocaleString()} × 100 = ${display}`;
+    const v=document.getElementById('verdict');
+    const rb=document.getElementById('resultBox');
+    const tb=document.getElementById('tipsBox');
+    rb.className='result-box show';
+    tb.className='tips-box show';
+    let tips=[];
+    if(rate<1){
+      v.textContent='⚠️ Poor — Needs Improvement';v.className='rate-verdict rate-poor';
+      rb.style.borderColor='#fecaca';
+      document.getElementById('rateDisplay').style.color='#ef4444';
+      tips=['Post more Reels — they get 2-3x more engagement','Buy likes (₹50/1K at BuzzRise) to boost posts showing to algorithm','Engage with 20 accounts in your niche daily for 15 minutes','Switch to carousel posts — they get 3x more saves','Check if you have fake/bot followers dragging your rate down'];
+    }else if(rate<3){
+      v.textContent='📊 Average — Room to Grow';v.className='rate-verdict rate-avg';
+      rb.style.borderColor='#fde68a';
+      document.getElementById('rateDisplay').style.color='#f59e0b';
+      tips=['You\'re in the average range — good foundation to build on','Add a CTA in every caption (ask a question, ask to save)','Post at peak times: 8-10 PM IST for Indian audiences','Try Instagram Lives — they boost engagement for 48 hours after','Consider boosting your best Reels with bought views (₹30/1K)'];
+    }else if(rate<6){
+      v.textContent='✅ Good — Above Average!';v.className='rate-verdict rate-good';
+      rb.style.borderColor='#bbf7d0';
+      document.getElementById('rateDisplay').style.color='#22c55e';
+      tips=['Great engagement! You\'re above most Indian accounts','Focus on growing followers now — your engagement can support it','1,000 more followers at ₹100 would expand your reach significantly','Start reaching out to brands for collaborations','Create shareable content to push above 6%'];
+    }else{
+      v.textContent='🏆 Excellent — Top Performer!';v.className='rate-verdict rate-great';
+      rb.style.borderColor='#c4b5fd';
+      document.getElementById('rateDisplay').style.color='#7c3aed';
+      tips=['Outstanding! You\'re in the top tier of Indian Instagram accounts','Your content is resonating — now scale your audience','Adding 5-10K followers would multiply your reach without hurting engagement','You\'re ready for brand deals — reach out to agencies','Keep doing what you\'re doing and stay consistent'];
+    }
+    document.getElementById('tipsTitle').textContent=rate<3?'💡 Tips to Improve Your Engagement':'💡 Tips for Your Next Level';
+    document.getElementById('tipsList').innerHTML=tips.map(t=>'<li>'+t+'</li>').join('');
+  }
+  </script>
+</body>
+</html>

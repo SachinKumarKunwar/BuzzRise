@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel — BuzzRise</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%238b5cf6'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect rx='8' fill='url(%23g)' width='32' height='32'/%3E%3Ctext x='16' y='23' text-anchor='middle' fill='white' font-size='18' font-weight='bold' font-family='sans-serif'%3EG%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <div class="bg-grid"></div>
+
+  <div class="dashboard">
+    <aside class="sidebar" id="sidebar">
+      <a href="/" class="logo">BuzzRise <span style="font-size:0.6rem;color:var(--accent-purple);font-weight:400;">ADMIN</span></a>
+      <ul class="sidebar-nav">
+        <li><a href="#" class="active" data-page="dashboard">📊 Dashboard</a></li>
+        <li><a href="#" data-page="orders">📦 All Orders</a></li>
+        <li><a href="#" data-page="users">👥 Users</a></li>
+        <li><a href="#" data-page="services">⚙️ Services</a></li>
+        <li><a href="#" id="logoutBtn">🚪 Logout</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <button class="hamburger" id="sidebarToggle" style="display:none;margin-bottom:0.5rem;" aria-label="Menu">
+            <span></span><span></span><span></span>
+          </button>
+          <h1 id="pageTitle">Dashboard</h1>
+        </div>
+        <span style="color:var(--text-secondary);font-size:0.85rem;">Admin Panel</span>
+      </div>
+
+      <!-- ═══ Dashboard ═══ -->
+      <div id="page-dashboard">
+        <div class="stat-cards">
+          <div class="stat-card">
+            <div class="stat-label">Total Revenue</div>
+            <div class="stat-value text-gradient" id="totalRevenue">₹0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Today's Revenue</div>
+            <div class="stat-value" id="todayRevenue" style="color:var(--accent-green);">₹0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total Orders</div>
+            <div class="stat-value" id="totalOrders">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Today's Orders</div>
+            <div class="stat-value" id="todayOrders">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total Users</div>
+            <div class="stat-value" id="totalUsers">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Pending Orders</div>
+            <div class="stat-value" id="pendingOrders" style="color:var(--accent-amber);">0</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h3>Recent Orders</h3></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>ID</th><th>User</th><th>Service</th><th>Qty</th><th>Amount</th><th>Status</th><th>Date</th><th>Action</th></tr>
+              </thead>
+              <tbody id="recentOrdersTable"><tr><td colspan="8" style="text-align:center;padding:2rem;color:var(--text-muted);">Loading...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h3>Revenue (Last 30 Days)</h3></div>
+          <div id="revenueChart" style="display:flex;align-items:flex-end;gap:4px;height:150px;padding:1rem 0;"></div>
+        </div>
+      </div>
+
+      <!-- ═══ All Orders ═══ -->
+      <div id="page-orders" class="hidden">
+        <div class="card">
+          <div class="card-header">
+            <h3>All Orders</h3>
+            <select class="form-select" id="adminOrderFilter" style="width:auto;padding:0.5rem 2rem 0.5rem 0.75rem;font-size:0.8rem;">
+              <option value="">All</option>
+              <option value="awaiting_payment">Awaiting Payment</option>
+              <option value="processing">Processing</option>
+              <option value="in_progress">In Progress</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>User</th><th>Email</th><th>Service</th><th>Link</th><th>Qty</th><th>Amount</th><th>Status</th><th>Date</th><th>Action</th></tr></thead>
+              <tbody id="allOrdersTable"><tr><td colspan="10" style="text-align:center;padding:2rem;color:var(--text-muted);">Loading...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ Users ═══ -->
+      <div id="page-users" class="hidden">
+        <div class="card">
+          <div class="card-header"><h3>All Users</h3></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Orders</th><th>Total Spent</th><th>Joined</th></tr></thead>
+              <tbody id="usersTable"><tr><td colspan="6" style="text-align:center;padding:2rem;color:var(--text-muted);">Loading...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ Services ═══ -->
+      <div id="page-services" class="hidden">
+        <div class="card">
+          <div class="card-header">
+            <h3>Manage Services</h3>
+            <button class="btn btn-primary" style="padding:0.5rem 1rem;font-size:0.8rem;" onclick="showAddService()">+ Add Service</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Name</th><th>Category</th><th>Rate/1K</th><th>Min</th><th>Max</th><th>Delivery</th><th>Active</th><th>Action</th></tr></thead>
+              <tbody id="servicesTable"><tr><td colspan="9" style="text-align:center;padding:2rem;color:var(--text-muted);">Loading...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Edit Service Modal -->
+  <div class="modal-overlay" id="serviceModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle">Edit Service</h3>
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+      </div>
+      <form id="serviceForm">
+        <input type="hidden" id="editServiceId">
+        <div class="form-group">
+          <label>Name</label>
+          <input type="text" class="form-input" id="svcName" required>
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <input type="text" class="form-input" id="svcCategory" placeholder="followers, likes, views...">
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <input type="text" class="form-input" id="svcDesc">
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+          <div class="form-group">
+            <label>Rate per 1000 (₹)</label>
+            <input type="number" class="form-input" id="svcRate" required min="1">
+          </div>
+          <div class="form-group">
+            <label>Delivery Time</label>
+            <input type="text" class="form-input" id="svcDelivery" placeholder="0-6 hours">
+          </div>
+          <div class="form-group">
+            <label>Min Quantity</label>
+            <input type="number" class="form-input" id="svcMin" min="1">
+          </div>
+          <div class="form-group">
+            <label>Max Quantity</label>
+            <input type="number" class="form-input" id="svcMax" min="1">
+          </div>
+        </div>
+        <div class="form-group">
+          <label style="display:flex;align-items:center;gap:0.5rem;">
+            <input type="checkbox" id="svcActive" checked> Active
+          </label>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Save Service</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // ═══ Auth ═══
+    const token = localStorage.getItem('token');
+    const user = JSON.parse(localStorage.getItem('user') || '{}');
+    if (!token || user.role !== 'admin') window.location.href = '/login.html';
+
+    const headers = { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' };
+
+    // ═══ Navigation ═══
+    document.querySelectorAll('.sidebar-nav a[data-page]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        const page = a.dataset.page;
+        document.querySelectorAll('.sidebar-nav a').forEach(x => x.classList.remove('active'));
+        a.classList.add('active');
+        document.querySelectorAll('[id^="page-"]').forEach(p => p.classList.add('hidden'));
+        document.getElementById(`page-${page}`).classList.remove('hidden');
+        document.getElementById('pageTitle').textContent = a.textContent.trim().replace(/^./, '');
+        document.getElementById('sidebar').classList.remove('open');
+        if (page === 'orders') loadAllOrders();
+        if (page === 'users') loadUsers();
+        if (page === 'services') loadAdminServices();
+      });
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      localStorage.clear();
+      window.location.href = '/login.html';
+    });
+
+    if (window.innerWidth <= 768) {
+      document.getElementById('sidebarToggle').style.display = 'flex';
+      document.getElementById('sidebarToggle').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.toggle('open');
+      });
+    }
+
+    // ═══ Dashboard Stats ═══
+    async function loadDashboard() {
+      try {
+        const res = await fetch('/api/admin/stats', { headers });
+        const data = await res.json();
+        document.getElementById('totalRevenue').textContent = `₹${data.totalRevenue.toLocaleString('en-IN')}`;
+        document.getElementById('todayRevenue').textContent = `₹${data.todayRevenue.toLocaleString('en-IN')}`;
+        document.getElementById('totalOrders').textContent = data.totalOrders;
+        document.getElementById('todayOrders').textContent = data.todayOrders;
+        document.getElementById('totalUsers').textContent = data.totalUsers;
+        document.getElementById('pendingOrders').textContent = data.pendingOrders;
+
+        // Recent orders table
+        renderOrderTable('recentOrdersTable', data.recentOrders);
+
+        // Revenue chart (simple bar chart)
+        const chart = document.getElementById('revenueChart');
+        if (data.revenueByDay.length) {
+          const maxRev = Math.max(...data.revenueByDay.map(d => d.revenue));
+          chart.innerHTML = data.revenueByDay.reverse().map(d => {
+            const h = maxRev ? (d.revenue / maxRev) * 100 : 0;
+            return `<div title="₹${d.revenue} on ${d.date}" style="flex:1;min-width:12px;background:var(--gradient-main);border-radius:4px 4px 0 0;height:${Math.max(h, 2)}%;cursor:pointer;transition:all 0.3s;" onmouseover="this.style.opacity=0.7" onmouseout="this.style.opacity=1"></div>`;
+          }).join('');
+        } else {
+          chart.innerHTML = '<p style="color:var(--text-muted);margin:auto;">No revenue data yet</p>';
+        }
+      } catch (err) {
+        console.error('Dashboard load error:', err);
+      }
+    }
+
+    function renderOrderTable(tableId, orders) {
+      const tbody = document.getElementById(tableId);
+      if (!orders || !orders.length) {
+        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;padding:2rem;color:var(--text-muted);">No orders</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = orders.map(o => `
+        <tr>
+          <td>#${o.id}</td>
+          <td>${o.user_name || '—'}</td>
+          ${tableId === 'allOrdersTable' ? `<td style="font-size:0.8rem;">${o.user_email || '—'}</td>` : ''}
+          <td>${o.service_name}</td>
+          ${tableId === 'allOrdersTable' ? `<td style="max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:0.8rem;">${o.link}</td>` : ''}
+          <td>${o.quantity.toLocaleString()}</td>
+          <td>₹${o.amount.toLocaleString()}</td>
+          <td><span class="badge badge-${o.status}">${o.status.replace(/_/g,' ')}</span></td>
+          <td style="font-size:0.8rem;">${new Date(o.created_at).toLocaleDateString('en-IN')}</td>
+          <td>
+            <select onchange="updateOrderStatus(${o.id}, this.value)" style="background:var(--bg-card);border:1px solid var(--border-glass);color:var(--text-primary);padding:0.3rem 0.5rem;border-radius:6px;font-size:0.75rem;cursor:pointer;">
+              ${['pending','awaiting_payment','processing','in_progress','completed','partial','cancelled','refunded'].map(s =>
+                `<option value="${s}" ${o.status === s ? 'selected' : ''}>${s.replace(/_/g,' ')}</option>`
+              ).join('')}
+            </select>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    async function updateOrderStatus(orderId, status) {
+      try {
+        await fetch(`/api/admin/orders/${orderId}`, {
+          method: 'PATCH', headers, body: JSON.stringify({ status }),
+        });
+      } catch (err) {
+        alert('Failed to update order status');
+      }
+    }
+
+    // ═══ All Orders ═══
+    async function loadAllOrders(status) {
+      try {
+        const url = status ? `/api/admin/orders?status=${status}` : '/api/admin/orders';
+        const res = await fetch(url, { headers });
+        const orders = await res.json();
+        renderOrderTable('allOrdersTable', orders);
+      } catch {}
+    }
+
+    document.getElementById('adminOrderFilter').addEventListener('change', function() {
+      loadAllOrders(this.value);
+    });
+
+    // ═══ Users ═══
+    async function loadUsers() {
+      try {
+        const res = await fetch('/api/admin/users', { headers });
+        const users = await res.json();
+        document.getElementById('usersTable').innerHTML = users.map(u => `
+          <tr>
+            <td>#${u.id}</td>
+            <td>${u.name}</td>
+            <td style="font-size:0.85rem;">${u.email}</td>
+            <td>${u.order_count}</td>
+            <td>₹${u.total_spent.toLocaleString('en-IN')}</td>
+            <td style="font-size:0.8rem;">${new Date(u.created_at).toLocaleDateString('en-IN')}</td>
+          </tr>
+        `).join('') || '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);">No users</td></tr>';
+      } catch {}
+    }
+
+    // ═══ Services Management ═══
+    async function loadAdminServices() {
+      try {
+        const res = await fetch('/api/admin/services', { headers });
+        const services = await res.json();
+        document.getElementById('servicesTable').innerHTML = services.map(s => `
+          <tr>
+            <td>#${s.id}</td>
+            <td>${s.name}</td>
+            <td>${s.category}</td>
+            <td>₹${s.rate_per_1000}</td>
+            <td>${s.min_quantity}</td>
+            <td>${s.max_quantity.toLocaleString()}</td>
+            <td>${s.delivery_time}</td>
+            <td>${s.is_active ? '<span style="color:var(--accent-green);">Yes</span>' : '<span style="color:var(--accent-red);">No</span>'}</td>
+            <td><button onclick='editService(${JSON.stringify(s).replace(/'/g,"\\'")})'
+              style="background:var(--gradient-cool);color:white;border:none;padding:0.3rem 0.75rem;border-radius:6px;font-size:0.75rem;cursor:pointer;">Edit</button></td>
+          </tr>
+        `).join('');
+      } catch {}
+    }
+
+    function editService(s) {
+      document.getElementById('modalTitle').textContent = 'Edit Service';
+      document.getElementById('editServiceId').value = s.id;
+      document.getElementById('svcName').value = s.name;
+      document.getElementById('svcCategory').value = s.category;
+      document.getElementById('svcDesc').value = s.description || '';
+      document.getElementById('svcRate').value = s.rate_per_1000;
+      document.getElementById('svcDelivery').value = s.delivery_time;
+      document.getElementById('svcMin').value = s.min_quantity;
+      document.getElementById('svcMax').value = s.max_quantity;
+      document.getElementById('svcActive').checked = !!s.is_active;
+      document.getElementById('serviceModal').classList.add('active');
+    }
+
+    function showAddService() {
+      document.getElementById('modalTitle').textContent = 'Add Service';
+      document.getElementById('editServiceId').value = '';
+      document.getElementById('serviceForm').reset();
+      document.getElementById('svcActive').checked = true;
+      document.getElementById('serviceModal').classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('serviceModal').classList.remove('active');
+    }
+
+    document.getElementById('serviceForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('editServiceId').value;
+      const body = {
+        name: document.getElementById('svcName').value,
+        category: document.getElementById('svcCategory').value,
+        description: document.getElementById('svcDesc').value,
+        rate_per_1000: parseFloat(document.getElementById('svcRate').value),
+        delivery_time: document.getElementById('svcDelivery').value,
+        min_quantity: parseInt(document.getElementById('svcMin').value) || 100,
+        max_quantity: parseInt(document.getElementById('svcMax').value) || 100000,
+        is_active: document.getElementById('svcActive').checked,
+        icon: 'star',
+      };
+
+      try {
+        if (id) {
+          await fetch(`/api/admin/services/${id}`, { method: 'PUT', headers, body: JSON.stringify(body) });
+        } else {
+          await fetch('/api/admin/services', { method: 'POST', headers, body: JSON.stringify(body) });
+        }
+        closeModal();
+        loadAdminServices();
+      } catch {
+        alert('Failed to save service');
+      }
+    });
+
+    // Init
+    loadDashboard();
+  </script>
+</body>
+</html>

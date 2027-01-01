@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — BuzzRise</title>
+  <meta name="description" content="Login to your BuzzRise account to manage Instagram growth orders.">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f09433'/%3E%3Cstop offset='50%25' stop-color='%23dc2743'/%3E%3Cstop offset='100%25' stop-color='%23bc1888'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect rx='8' fill='url(%23g)' width='32' height='32'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='white' font-size='16' font-weight='bold' font-family='sans-serif'%3EB%3C/text%3E%3C/svg%3E">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Plus Jakarta Sans',sans-serif;background:#f8f9ff;color:#1a1a2e;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem}
+    .card{background:#fff;border-radius:20px;padding:2.5rem;width:100%;max-width:420px;box-shadow:0 12px 40px rgba(0,0,0,.08)}
+    .logo{font-size:1.4rem;font-weight:800;background:linear-gradient(45deg,#f09433,#dc2743,#bc1888);-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:block;margin-bottom:1.5rem}
+    h2{font-size:1.6rem;font-weight:800;margin-bottom:.35rem}
+    .sub{color:#6b7280;font-size:.9rem;margin-bottom:1.75rem}
+    label{display:block;font-size:.78rem;font-weight:700;color:#6b7280;margin-bottom:.35rem;text-transform:uppercase;letter-spacing:.5px}
+    input{width:100%;padding:.8rem 1rem;background:#f8f9ff;border:1.5px solid #e8eaed;border-radius:12px;font-size:.95rem;font-family:inherit;outline:none;transition:all .2s;margin-bottom:1.25rem;color:#1a1a2e}
+    input:focus{border-color:#7c3aed;box-shadow:0 0 0 3px rgba(124,58,237,.1)}
+    .btn{width:100%;padding:.85rem;background:linear-gradient(45deg,#f09433,#dc2743,#bc1888);color:#fff;border:none;border-radius:9999px;font-size:.95rem;font-weight:700;cursor:pointer;font-family:inherit;transition:all .3s}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(220,39,67,.3)}
+    .alert{padding:.75rem 1rem;border-radius:10px;font-size:.85rem;margin-bottom:1rem;display:none;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);color:#ef4444}
+    .footer{text-align:center;margin-top:1.5rem;font-size:.85rem;color:#6b7280}
+    .footer a{color:#7c3aed;font-weight:600}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <a href="/" class="logo">🚀 BuzzRise</a>
+    <h2>Welcome Back 👋</h2>
+    <p class="sub">Login to manage your orders and track growth.</p>
+    <div class="alert" id="err"></div>
+    <form id="f">
+      <label>Email</label>
+      <input type="email" id="email" placeholder="you@example.com" required>
+      <label>Password</label>
+      <input type="password" id="pass" placeholder="Enter password" required>
+      <button type="submit" class="btn" id="btn">Login →</button>
+    </form>
+    <p class="footer">Don't have an account? <a href="/register.html">Sign Up Free</a></p>
+  </div>
+  <script>
+    if(localStorage.getItem('token')){const u=JSON.parse(localStorage.getItem('user')||'{}');window.location.href=u.role==='admin'?'/admin.html':'/dashboard.html'}
+    document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();const b=document.getElementById('btn');const a=document.getElementById('err');a.style.display='none';b.textContent='Logging in...';b.disabled=true;try{const r=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:document.getElementById('email').value,password:document.getElementById('pass').value})});const d=await r.json();if(!r.ok)throw new Error(d.error);localStorage.setItem('token',d.token);localStorage.setItem('user',JSON.stringify(d.user));window.location.href=d.user.role==='admin'?'/admin.html':'/dashboard.html'}catch(err){a.textContent=err.message||'Login failed';a.style.display='block';b.textContent='Login →';b.disabled=false}});
+  </script>
+</body>
+</html>
